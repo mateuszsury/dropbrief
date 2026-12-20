@@ -1,0 +1,20 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "Dropbrief",
+  "outputfilename": "dropbrief",
+  "frontend:install": "npm install",
+  "frontend:build": "npm run build",
+  "frontend:dev:watcher": "npm run dev",
+  "frontend:dev:serverUrl": "auto",
+  "author": {
+    "name": "mateuszsury",
+    "email": "66475105+mateuszsury@users.noreply.github.com"
+  },
+  "info": {
+    "companyName": "Dropbrief",
+    "productName": "Dropbrief",
+    "productVersion": "0.1.0",
+    "copyright": "© 2026 mateuszsury, MIT License",
+    "comments": "Prompts for Claude Code with screenshots, code and errors"
+  }
+}

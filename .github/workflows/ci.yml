@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Frontend tests and typecheck
+        working-directory: frontend
+        run: |
+          npm ci
+          npm test
+          npm run typecheck
+      - name: Go vet and tests
+        run: |
+          go vet ./...
+          go test ./...
+      - name: Build app
+        run: |
+          go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.4
+          wails build -clean -ldflags "-X main.Version=${{ github.sha }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dropbrief-windows
+          path: build/bin/dropbrief.exe
